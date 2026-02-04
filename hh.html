@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Maheshwari ❤️</title>
+
+<style>
+/* ---------------- PAGE ---------------- */
+body{
+    background:#fce4ec;
+    font-family:Segoe UI, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    overflow:hidden;
+}
+
+/* ---------------- CARD ---------------- */
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:360px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    position:relative;
+    z-index:2;
+}
+
+.hidden{display:none}
+
+/* ---------------- HEART BUTTON ---------------- */
+#heart-btn{
+    font-size:80px;
+    cursor:pointer;
+    transition:.3s;
+}
+#heart-btn:hover{transform:scale(1.2)}
+
+/* ---------------- BUTTON AREA ---------------- */
+.btn-area{
+    position:relative;
+    height:130px;
+    margin-top:15px;
+}
+
+button{
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+#yes-btn{
+    background:#ff4081;
+    color:white;
+    transition:.2s;
+}
+
+#blushing-btn{
+    background:#ffd1e6;
+    margin-left:6px;
+}
+
+/* floating NO */
+#no-btn{
+    background:#eee;
+    position:absolute;
+    left:210px;
+    top:50px;
+}
+
+/* ---------------- GIF ---------------- */
+.gif-box{margin-top:20px}
+.love-gif{
+    width:220px;
+    height:220px;
+    object-fit:contain;
+}
+
+/* ---------------- HEART RAIN ---------------- */
+.rain-heart{
+    position:fixed;
+    top:-20px;
+    animation:fall linear forwards;
+    pointer-events:none;
+    z-index:1;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+/* burst hearts */
+.burst{
+    position:fixed;
+    animation:burstUp 2s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes burstUp{
+    0%{opacity:1;transform:translateY(0)}
+    100%{opacity:0;transform:translateY(-220px) scale(2)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- Stage 1 -->
+<div id="stage-1">
+    <div id="heart-btn" onclick="openMessage()">❤️</div>
+    <p>Tap to open</p>
+</div>
+
+<!-- Stage 2 -->
+<div id="stage-2" class="hidden">
+    <h2>Hey Maheshwari,</h2>
+    <p>You are the only one I want to spend my life with.</p>
+    <p><strong>Will you be my Valentine? 💖</strong></p>
+
+    <div class="btn-area">
+        <button id="yes-btn" onclick="sayYes()">Yes ✨</button>
+        <button id="blushing-btn" onclick="sayBlush()">Blushing ❤️</button>
+        <button id="no-btn">No 😜</button>
+    </div>
+
+    <p id="response-msg"></p>
+</div>
+
+<!-- Stage 3 -->
+<div id="stage-3" class="hidden">
+    <h2>She said YES! 🎉</h2>
+    <p>My heart is officially very happy 💖</p>
+
+    <div class="gif-box">
+        <img src="peach-goma-peach-and-goma.gif" class="love-gif">
+    </div>
+
+    <h3>I LOVE YOU ❤️</h3>
+</div>
+
+</div>
+
+
+<script>
+let noCount = 0;
+let yesScale = 1;
+
+const noBtn = document.getElementById("no-btn");
+const area  = document.querySelector(".btn-area");
+
+/* ---------------- OPEN MESSAGE ---------------- */
+function openMessage(){
+    document.getElementById("stage-1").classList.add("hidden");
+    document.getElementById("stage-2").classList.remove("hidden");
+}
+
+/* ---------------- BLUSH ---------------- */
+function sayBlush(){
+    document.getElementById("response-msg").innerHTML =
+    "Aww you're already blushing... that's so cute ❤️";
+}
+
+/* ---------------- YES ---------------- */
+function sayYes(){
+    document.getElementById("stage-2").classList.add("hidden");
+    document.getElementById("stage-3").classList.remove("hidden");
+    burstHearts();
+}
+
+/* ---------------- MOVE NO ---------------- */
+function moveNo(){
+    const x = Math.random() * (area.clientWidth - 90);
+    const y = Math.random() * (area.clientHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top  = y + "px";
+}
+
+/* NO click */
+noBtn.addEventListener("click", function(){
+
+    noCount++;
+    yesScale += 0.25;
+
+    document.getElementById("yes-btn").style.transform =
+        "scale(" + yesScale + ")";
+
+    moveNo();
+
+    if(noCount >= 5){
+        noBtn.style.display="none";
+        document.getElementById("response-msg").innerHTML =
+        "No option left 😜 Only YES works ❤️";
+    }
+});
+
+/* NO hover */
+noBtn.addEventListener("mouseenter", moveNo);
+
+
+/* ---------------- CONTINUOUS HEART RAIN ---------------- */
+function heartRain(){
+    const heart = document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="rain-heart";
+
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = (Math.random()*20+12)+"px";
+    heart.style.animationDuration = (Math.random()*2+3)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),5000);
+}
+
+setInterval(heartRain, 250); // continuous rain
+
+
+/* ---------------- BURST ON YES ---------------- */
+function burstHearts(){
+    for(let i=0;i<25;i++){
+        const h=document.createElement("div");
+        h.innerHTML="❤️";
+        h.className="burst";
+        h.style.left=Math.random()*100+"vw";
+        h.style.bottom="0px";
+        h.style.fontSize=(Math.random()*25+15)+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),2000);
+    }
+}
+</script>
+
+</body>
+</html>
